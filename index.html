@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><title>Luz Verde Escuela de Manejo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Demo de Estudio E2N27: sitio de una autoescuela ficticia. Paquetes de clases de auto y moto, promos, método, documentos e instructores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: estudio deportivo premium. Paneles redondeados que alternan gris frío y tinta;
+   la foto manda arriba, los paquetes son tickets que se deslizan. Un solo tema a propósito. */
+:root{
+  color-scheme:light;
+  --bg:#EEF0F2;          /* gris claro frío: fondo de página */
+  --card:#FFFFFF;        /* tarjetas y tickets */
+  --ink:#0E0F11;         /* texto y paneles oscuros */
+  --ink-2:#1A1C20;       /* tarjeta sobre panel oscuro */
+  --ink-3:#26292F;       /* borde / hover sobre oscuro */
+  --muted:#5A606A;       /* texto secundario sobre claro */
+  --muted-d:#A2A8B2;     /* texto secundario sobre oscuro */
+  --line:#D9DCE1;        /* bordes finos sobre claro */
+  --on-dark:#F4F5F7;
+  --acento:#FFD60A;      /* amarillo vivo: acción y palabra que rota */
+  --verde:#22B35E; --ambar:#FFB020; --rojo:#E5484D;     /* semáforo sobre oscuro */
+  --verde-t:#11803F; --ambar-t:#9A5B00; --rojo-t:#C0262C; /* semáforo como texto sobre claro */
+  --off:#C5CAD1;         /* lámpara apagada */
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+  --r-xl:28px; --r-lg:20px; --r-md:14px;
+  --max:1360px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --shadow:0 1px 2px rgba(14,15,17,.06),0 12px 28px -16px rgba(14,15,17,.28);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:#9AA0AA var(--bg)}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--display);font-size:1.0625rem;line-height:1.55;font-variation-settings:"opsz" 14;
+  padding-left:max(12px, env(safe-area-inset-left, 0px));padding-right:max(12px, env(safe-area-inset-right, 0px));
+}
+@media (min-width:700px){body{padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:60;background:var(--bg)}
+::selection{background:var(--acento);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:8px}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;text-wrap:balance;font-variation-settings:"opsz" 96}
+p{margin:0}
+.wrap{max-width:var(--max);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acento);color:var(--ink);padding:.6rem 1rem;border-radius:999px;z-index:99;font-weight:700}
+.skip:focus{left:16px}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em}
+.i{width:1.2em;height:1.2em;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:.82rem;font-weight:500;color:var(--muted)}
+.stamp{display:inline-flex;align-items:center;font-size:.76rem;font-weight:500;padding:.15rem .5rem;border:1px dashed currentColor;border-radius:999px;color:var(--muted);white-space:nowrap}
+
+/* ---------- botones píldora con flecha en círculo ---------- */
+.pill{display:inline-flex;align-items:center;gap:.7rem;min-height:50px;padding:.35rem .4rem .35rem 1.3rem;border-radius:999px;border:1.5px solid transparent;font:600 1rem/1 var(--display);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .3s var(--ease),background-color .2s,color .2s,border-color .2s}
+.pill .arr{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:transform .35s var(--ease)}
+.pill .arr .i{width:1.05rem;height:1.05rem}
+.pill:hover .arr{transform:rotate(-45deg)}
+.pill:active{transform:scale(.98)}
+.pill-go{background:var(--acento);color:var(--ink)}
+.pill-go .arr{background:var(--ink);color:var(--acento)}
+.pill-dark{background:var(--ink);color:var(--on-dark)}
+.pill-dark .arr{background:var(--acento);color:var(--ink)}
+.pill-ghost{background:transparent;color:inherit;border-color:currentColor;padding-right:1.3rem}
+.pill-ghost:hover{background:rgba(255,255,255,.12)}
+.pill-line{background:var(--card);color:var(--ink);border-color:var(--line);padding-right:1.3rem}
+.pill-line:hover{border-color:var(--ink)}
+.round{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:background-color .2s,color .2s,opacity .2s}
+.round:hover{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
+.round.solid{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
+.round.solid:hover{background:var(--acento);color:var(--ink);border-color:var(--acento)}
+.round:disabled{opacity:.3;cursor:default;background:transparent;color:inherit;border-color:currentColor}
+.on-dark .round:hover{background:var(--on-dark);color:var(--ink);border-color:var(--on-dark)}
+
+/* ---------- aviso de demo y barra ---------- */
+.demo-bar{display:flex;justify-content:center;gap:.4rem 1rem;flex-wrap:wrap;padding-block:.55rem;color:var(--muted);text-align:center}
+.demo-bar b{color:var(--ink);font-weight:500}
+@media (max-width:640px){.demo-bar .long{display:none}}
+.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:50;background:var(--bg);padding-block:.55rem}
+.top .wrap{display:flex;align-items:center;gap:.75rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;margin-right:auto}
+.brand-mark{display:grid;gap:3px;padding:6px 5px;border-radius:10px;background:var(--ink)}
+.brand-mark i{width:8px;height:8px;border-radius:50%;background:#3A3E46}
+.brand-mark i:last-child{background:var(--verde)}
+.brand-name{font-weight:700;font-size:1.3rem;letter-spacing:-.03em;line-height:1}
+.brand-name small{display:block;font-weight:500;font-size:.76rem;letter-spacing:0;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:.2rem;padding:.3rem;background:var(--card);border-radius:999px;border:1px solid var(--line)}
+.nav a{font-weight:500;text-decoration:none;padding:.55rem 1rem;border-radius:999px;transition:background-color .2s}
+.nav a:hover{background:var(--bg)}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--on-dark)}
+.top .pill{min-height:46px}
+.top .pill .arr{width:34px;height:34px}
+.menu-btn{display:none}
+@media (max-width:900px){
+  .nav{display:none;position:absolute;left:12px;right:12px;top:calc(100% + 4px);flex-direction:column;padding:.5rem;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+  .nav.open{display:flex}
+  .nav a{padding:.9rem 1rem;font-size:1.1rem}
+  .menu-btn{display:grid}
+  .top .pill .t{display:none}
+  .top .pill{padding:.35rem;gap:0}
+}
+
+/* ---------- páginas y secciones ---------- */
+.page[hidden]{display:none!important}
+.block{margin-top:clamp(.75rem,1.5vw,1.25rem)}
+.sec{padding-block:clamp(3.5rem,7vw,6rem)}
+.panel-dark{background:var(--ink);color:var(--on-dark);border-radius:var(--r-xl);padding:clamp(1.5rem,4vw,3.5rem)}
+.h2{font-size:clamp(2.2rem,5.2vw,4.1rem);font-weight:600;letter-spacing:-.03em;line-height:1}
+.lead{font-size:clamp(1.08rem,1.5vw,1.25rem);color:var(--muted);max-width:52ch}
+.panel-dark .lead{color:var(--muted-d)}
+.sec-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.25rem 2rem;margin-bottom:clamp(1.75rem,3.5vw,2.75rem)}
+.sec-top > div:first-child{display:grid;gap:.9rem;max-width:62ch}
+.arrows{display:flex;gap:.5rem}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--ink);color:#fff;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-2}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:60% 45%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,9,11,.88) 0%,rgba(8,9,11,.55) 42%,rgba(8,9,11,0) 72%),linear-gradient(0deg,rgba(8,9,11,.8) 0%,rgba(8,9,11,0) 42%)}
+.hero-in{padding:clamp(1.75rem,4.5vw,4rem) clamp(1.25rem,4vw,3.5rem) clamp(1.25rem,3vw,2.25rem);display:grid;gap:clamp(2rem,5vw,4rem)}
+.hero-copy{display:grid;gap:1.4rem}
+.hero h1{font-size:clamp(3.1rem,10vw,8.5rem);font-weight:600;letter-spacing:-.032em;line-height:.9}
+.hero-sub,.hero-cta{max-width:44rem}
+/* Escritorio: la foto ocupa la parte derecha del panel para que la mano al volante quede al costado del texto */
+@media (min-width:901px){
+  .hero-img{left:30%}
+  .hero::before{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 30%,rgba(14,15,17,.55) 44%,rgba(14,15,17,0) 66%),linear-gradient(0deg,rgba(8,9,11,.8) 0%,rgba(8,9,11,0) 42%)}
+}
+.rot{display:inline-grid;vertical-align:top;overflow:hidden;color:var(--acento);padding-bottom:.08em;margin-bottom:-.08em}
+.rot span{grid-area:1/1;transition:transform .7s var(--ease),opacity .5s var(--ease)}
+.rot span:not(.is-on){transform:translateY(105%);opacity:0}
+.rot span.is-out{transform:translateY(-105%);opacity:0}
+.hero-sub{font-size:clamp(1.1rem,1.6vw,1.3rem);color:#D5D9DF;max-width:40ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero-cta .pill-ghost{color:#fff}
+.float{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.6rem,1.2vw,1rem)}
+.fc{border-radius:var(--r-lg);padding:1.1rem 1.2rem;min-height:168px;display:grid;align-content:space-between;gap:.75rem;position:relative}
+.fc-promo{background:var(--card);color:var(--ink)}
+.fc-glass{background:rgba(22,24,28,.78);border:1px solid rgba(255,255,255,.14);color:#fff}
+.fc-go{background:var(--acento);color:var(--ink);text-decoration:none;transition:transform .35s var(--ease)}
+.fc-go:hover{transform:translateY(-3px)}
+.fc-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.fc h3{font-size:1.35rem;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.fc p{font-size:.95rem;color:var(--muted)}
+.fc-glass p{color:var(--muted-d)}
+.fc-go p{color:#3B3200}
+.fc-go .arr{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--acento);display:grid;place-items:center;transition:transform .35s var(--ease)}
+.fc-go:hover .arr{transform:rotate(-45deg)}
+.mini{display:grid;gap:.3rem}
+.mini .code{font-family:var(--mono);font-size:.78rem;color:var(--muted-d)}
+.mini .data{font-family:var(--mono);font-size:.8rem;color:#D5D9DF}
+.mini-nav{display:flex;gap:.4rem}
+.mini-nav .round{width:38px;height:38px;border-color:rgba(255,255,255,.4)}
+.mini-body{transition:opacity .3s,transform .4s var(--ease)}
+.mini-body.swap{opacity:0;transform:translateX(12px)}
+@media (max-width:900px){
+  .float{grid-template-columns:1fr 1fr}
+  .fc-go{grid-column:1/-1;min-height:0}
+}
+@media (max-width:560px){
+  .float{grid-template-columns:1fr}
+  .fc{min-height:0}
+  /* Celular: la foto queda arriba como franja y el título entra debajo, sobre la parte oscura */
+  .hero-img{bottom:auto;height:380px}
+  .hero-img img{object-position:56% 50%}
+  .hero::before{background:linear-gradient(180deg,rgba(8,9,11,.1) 0,rgba(8,9,11,.25) 190px,var(--ink) 380px)}
+  .hero-in{padding-top:250px}
+}
+
+/* semáforo */
+.state{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.76rem;white-space:nowrap}
+.lamp{display:inline-flex;gap:3px;padding:3px 4px;border-radius:999px;background:var(--ink)}
+.lamp i{width:7px;height:7px;border-radius:50%;background:#3A3E46}
+.lamp[data-s="rojo"] i:nth-child(1){background:var(--rojo)}
+.lamp[data-s="ambar"] i:nth-child(2){background:var(--ambar)}
+.lamp[data-s="verde"] i:nth-child(3){background:var(--verde)}
+.state[data-s="verde"]{color:var(--verde-t)}
+.state[data-s="ambar"]{color:var(--ambar-t)}
+.state[data-s="rojo"]{color:var(--rojo-t)}
+.state[data-s="off"]{color:var(--muted)}
+.on-dark .state[data-s="verde"]{color:#5BD88C}
+.on-dark .state[data-s="ambar"]{color:#FFC24D}
+.on-dark .state[data-s="rojo"]{color:#FF8A8D}
+.on-dark .state[data-s="off"]{color:var(--muted-d)}
+.on-dark .lamp{background:#000}
+
+/* ---------- intro con carrusel de fotos ---------- */
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.intro-copy{display:grid;gap:1.4rem;align-content:center}
+.intro-copy .h2{font-size:clamp(2rem,3.8vw,3.2rem)}
+.track{display:grid;grid-auto-flow:column;gap:clamp(.75rem,1.4vw,1.1rem);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:2px}
+.track::-webkit-scrollbar{display:none}
+.track > *{scroll-snap-align:start}
+.photos{grid-auto-columns:minmax(260px,46%)}
+.ph{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:var(--ink)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.ph:hover img{transform:scale(1.04)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,11,.75),rgba(8,9,11,0) 55%)}
+.chip{position:absolute;z-index:1;left:.85rem;top:.85rem;background:var(--card);color:var(--ink);font-weight:600;font-size:.95rem;padding:.45rem .9rem;border-radius:999px}
+.ph figcaption{position:absolute;z-index:1;left:1rem;right:1rem;bottom:1rem;color:#fff;font-size:1.25rem;font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.ph figcaption small{display:block;font-size:.8rem;font-weight:500;letter-spacing:0;color:#C9CED6;margin-top:.4rem}
+.intro-side{display:grid;gap:1rem;min-width:0}
+.intro-side .arrows{justify-content:flex-end}
+@media (max-width:900px){.intro{grid-template-columns:1fr}.photos{grid-auto-columns:minmax(240px,72%)}}
+
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:clamp(.6rem,1.1vw,.9rem)}
+.bx{background:var(--ink-2);border-radius:var(--r-lg);padding:1.3rem 1.35rem;display:grid;align-content:space-between;gap:1rem;min-width:0}
+.bx h3{font-size:clamp(1.25rem,1.8vw,1.55rem);font-weight:500;letter-spacing:-.025em;line-height:1.12}
+.bx p{color:var(--muted-d);font-size:.97rem}
+.bx .i{width:2.4rem;height:2.4rem;stroke-width:1.4;color:var(--acento)}
+.bx-photo{grid-column:2 / span 2;grid-row:1 / span 2;padding:0;position:relative;overflow:hidden;min-height:340px}
+.bx-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bx-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,11,.8),rgba(8,9,11,0) 50%)}
+.bx-photo .cap{position:absolute;z-index:1;left:1.35rem;right:1.35rem;bottom:1.25rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.bx-photo .cap strong{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;letter-spacing:-.025em;line-height:1}
+.bx-num{display:flex;align-items:center;gap:1rem}
+.bx-num .n{font-size:clamp(3.4rem,6vw,4.8rem);font-weight:600;letter-spacing:-.04em;line-height:.85;font-variant-numeric:tabular-nums}
+.bx-num h3{font-size:1.2rem}
+.bx-wide{grid-column:span 2}
+.bx-acc{background:var(--acento);color:var(--ink)}
+.bx-acc p{color:#3B3200}
+.bx-acc .i{color:var(--ink)}
+@media (max-width:900px){
+  .bento{grid-template-columns:1fr 1fr}
+  .bx-photo{grid-column:1/-1;grid-row:auto;min-height:300px}
+}
+@media (max-width:520px){.bento{grid-template-columns:1fr}.bx-wide{grid-column:auto}}
+
+/* ---------- tickets ---------- */
+.tickets{grid-auto-columns:minmax(290px,calc((100% - 2.4rem) / 3.25))}
+@media (max-width:900px){.tickets{grid-auto-columns:minmax(280px,78%)}}
+.tk{--notch:var(--bg);position:relative;background:var(--card);color:var(--ink);border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.tk:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(14,15,17,.06),0 24px 40px -20px rgba(14,15,17,.35)}
+.tk-sec{padding:1.15rem 1.25rem}
+.tk-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.tk-code{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.tk-name{font-size:1.75rem;font-weight:600;letter-spacing:-.025em;line-height:1.02;margin-top:.9rem}
+.tk-sub{color:var(--muted);font-size:.97rem;margin-top:.3rem}
+.tk-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem;margin-top:1rem;font-weight:600;font-size:.95rem}
+.tk-route .way{display:flex;align-items:center;gap:.35rem;color:var(--muted)}
+.tk-route .way::before,.tk-route .way::after{content:"";flex:1;border-top:1.5px dashed #B8BDC5}
+.perf{position:relative;border-top:1.5px dashed #C9CDD3;margin-inline:1.1rem}
+.perf::before,.perf::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--notch)}
+.perf::before{left:calc(-1.1rem - 11px)}
+.perf::after{right:calc(-1.1rem - 11px)}
+.tk-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:.5rem}
+.tk-data dt{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.tk-data dd{margin:.15rem 0 0;font-weight:600;font-size:1.05rem;white-space:nowrap}
+.tk-incl{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.35rem;font-size:.95rem}
+.tk-incl li{display:flex;gap:.5rem;align-items:flex-start}
+.tk-incl .i{color:var(--verde-t);margin-top:.15rem}
+.tk-grow{flex:1}
+.tk-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+.tk-price small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.tk-price b{font-size:1.1rem;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.tk-foot .pill{min-height:46px;padding-left:1.05rem}
+.tk-foot .pill .arr{width:34px;height:34px}
+.tk-badge{position:absolute;top:-12px;left:1.1rem;background:var(--ink);color:var(--acento);font-weight:600;font-size:.8rem;padding:.35rem .75rem;border-radius:999px}
+.tk[data-dest="true"]{outline:2px solid var(--ink);outline-offset:-2px}
+.tk-stamp{align-self:flex-end;margin:0 1.25rem 1rem}
+.tickets{padding-top:14px}
+.passes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2rem 1.1rem;list-style:none;margin:0;padding:14px 0 0}
+.passes > li{display:flex}
+.passes .tk{width:100%}
+@container (max-width:330px){.tk-data dd{font-size:.95rem}}
+
+/* filtros en píldora */
+.seg{display:inline-flex;gap:.25rem;padding:.3rem;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.seg button{display:inline-flex;align-items:center;gap:.45rem;min-height:42px;padding:.45rem 1rem;border:0;border-radius:999px;background:transparent;color:var(--muted);font:500 .98rem/1 var(--display);cursor:pointer}
+.seg button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--ink);color:var(--on-dark)}
+.seg button:hover:not([aria-selected="true"]):not([aria-pressed="true"]){color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
+
+/* ---------- pasos ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.6rem,1.1vw,.9rem)}
+.step{background:var(--card);border-radius:var(--r-lg);padding:1.25rem;display:grid;gap:.6rem;align-content:start;position:relative}
+.step .no{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.step .no b{font-size:2.6rem;font-weight:600;letter-spacing:-.04em;line-height:.9}
+.step h3{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;margin-top:1.5rem}
+.step p{color:var(--muted);font-size:.96rem}
+.step.now{background:var(--acento)}
+.step.now p{color:#3B3200}
+.here{font-family:var(--mono);font-size:.72rem;background:var(--ink);color:var(--acento);padding:.25rem .55rem;border-radius:999px}
+.step.end b{color:var(--verde-t)}
+@media (max-width:1000px){.steps{grid-template-columns:1fr 1fr}.step.now{grid-column:1/-1}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* ---------- promos (oscuro) ---------- */
+.promos{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.promo{display:grid;grid-template-columns:5rem minmax(0,1fr) 8rem 8rem 11rem;gap:1rem;align-items:center;background:var(--ink-2);border-radius:var(--r-md);padding:1rem 1.25rem}
+.promo .cod,.promo .veh,.promo .vig{font-family:var(--mono);font-size:.82rem;color:var(--muted-d)}
+.promo .tt{font-size:1.15rem;font-weight:500;letter-spacing:-.015em;line-height:1.2}
+.promo .tt small{display:block;color:var(--muted-d);font-size:.9rem;margin-top:.15rem}
+.promo-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 1.5rem;margin-top:1.25rem;color:var(--muted-d);font-size:.95rem}
+.promo-foot a{color:var(--on-dark);font-weight:600}
+@media (max-width:820px){
+  .promo{grid-template-columns:minmax(0,1fr) auto;row-gap:.35rem}
+  .promo .tt{grid-column:1/-1;grid-row:2}
+  .promo .veh{grid-row:3}
+  .promo .vig{grid-row:3;justify-self:end}
+  .promo .state{grid-column:2;grid-row:1;justify-self:end}
+}
+
+/* ---------- hitos: una línea de recorrido continua ---------- */
+.miles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);position:relative}
+.mile{position:relative;padding:2rem 2rem 0 0;display:grid;gap:.5rem;align-content:start}
+.mile::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.mile:last-child::before{background:var(--acento)}
+.mile .yr{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.mile h3{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+.mile p{color:var(--muted);font-size:1rem;max-width:34ch}
+@media (max-width:760px){
+  .miles{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);gap:1.75rem;padding-left:1.5rem}
+  .mile{padding:0}
+  .mile::before{top:.35rem;left:calc(-1.5rem - 9px)}
+}
+
+/* ---------- cierre con foto ---------- */
+.closing{position:relative;border-radius:var(--r-xl);overflow:hidden;color:#fff;isolation:isolate;min-height:clamp(420px,52vw,600px);display:grid;align-items:end}
+.closing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.closing::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,9,11,.94) 0%,rgba(8,9,11,.72) 45%,rgba(8,9,11,.3) 100%)}
+.closing-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 2.5rem;align-items:end;padding:clamp(1.5rem,4vw,3.25rem)}
+.closing h2{font-size:clamp(2.8rem,7.5vw,6rem);font-weight:600;letter-spacing:-.035em;line-height:.92}
+.closing p{color:#D5D9DF;font-size:1.15rem;margin-top:1rem;max-width:42ch}
+.cbox{background:var(--ink);border-radius:var(--r-lg);padding:1.25rem;display:grid;gap:1rem;width:min(100%,340px)}
+.cbox .note{color:var(--muted-d)}
+.cbox .pill{width:100%;justify-content:space-between}
+@media (max-width:760px){.closing-in{grid-template-columns:1fr}.cbox{width:100%}}
+
+/* ---------- páginas internas ---------- */
+.page-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:end;padding-block:clamp(2.5rem,6vw,5rem) clamp(2.5rem,5vw,4rem)}
+.page-head h1{font-size:clamp(3rem,8vw,6rem);font-weight:600;letter-spacing:-.035em;line-height:.92}
+@media (max-width:820px){.page-head{grid-template-columns:1fr}}
+
+/* formulario */
+.consult{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(.75rem,1.5vw,1.1rem);align-items:stretch}
+.form{background:var(--card);border-radius:var(--r-xl);padding:clamp(1.25rem,3vw,2.25rem);display:grid;gap:1rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:grid;gap:.4rem}
+.field label{font-weight:600}
+.hint{color:var(--muted);font-weight:400;font-size:.9rem}
+.field input,.field select,.field textarea{font:400 1.02rem/1.4 var(--display);color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:var(--r-md);padding:.8rem 1rem;min-height:52px;width:100%;transition:border-color .2s,background-color .2s}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--line)}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:none;border-color:var(--ink);background:var(--card)}
+.field textarea{min-height:120px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#7A808A}
+.field[data-err] input,.field[data-err] select{border-color:var(--rojo-t)}
+.err{color:var(--rojo-t);font-weight:600;font-size:.9rem;display:none}
+.field[data-err] .err,.check[data-err] .err{display:block}
+.check{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem}
+.check input{width:22px;height:22px;margin:.1rem 0 0;accent-color:var(--ink);flex:none}
+.form .pill{justify-self:start}
+.form-ok{display:none;gap:.3rem;padding:1rem 1.1rem;border-radius:var(--r-md);background:#E3F5EA;color:#0B4D26}
+.form-ok.show{display:grid}
+.side-wa{display:grid;gap:1.25rem;align-content:space-between}
+.side-wa h3{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.side-wa dl{margin:0;display:grid;gap:.9rem;border-top:1px solid var(--ink-3);padding-top:1.1rem}
+.side-wa dt{font-family:var(--mono);font-size:.74rem;color:var(--muted-d)}
+.side-wa dd{margin:.15rem 0 0;font-weight:500}
+@media (max-width:860px){.consult{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}}
+
+/* preguntas frecuentes */
+.faq{display:grid;gap:.6rem;max-width:920px}
+.faq details{background:var(--card);border-radius:var(--r-lg);padding:0 1.35rem}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 0;cursor:pointer;font-weight:600;font-size:clamp(1.08rem,1.8vw,1.3rem);letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .round{width:40px;height:40px;flex:none;pointer-events:none}
+.faq summary .i{transition:transform .35s var(--ease)}
+.faq details[open] summary .round{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
+.faq details[open] summary .i{transform:rotate(45deg)}
+.faq details p{padding:0 0 1.3rem;color:var(--muted);max-width:65ch}
+
+/* método */
+.method{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.legs{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.leg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.25rem;background:var(--card);border-radius:var(--r-lg);padding:1.35rem 1.4rem}
+.leg .n{font-size:2.6rem;font-weight:600;letter-spacing:-.04em;line-height:.9;min-width:2.6ch}
+.leg:first-child .n{color:#9A7A00}
+.leg:last-child .n{color:var(--verde-t)}
+.leg h3{font-size:1.35rem;font-weight:600;letter-spacing:-.025em}
+.leg p{color:var(--muted);margin-top:.3rem}
+.method-media{position:sticky;top:90px;display:grid;gap:.6rem}
+.method-media .ph{aspect-ratio:4/5}
+.method-media .ph:last-child{aspect-ratio:16/10}
+@media (max-width:860px){.method{grid-template-columns:1fr}.method-media{position:static;grid-template-columns:1fr 1fr}.method-media .ph,.method-media .ph:last-child{aspect-ratio:4/5}}
+
+/* documentos */
+.docs{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.doc{display:grid;grid-template-columns:auto minmax(0,1fr) 10rem 7.5rem auto;gap:1rem;align-items:center;background:var(--card);border-radius:var(--r-lg);padding:.9rem 1rem .9rem .9rem}
+.doc .ico{width:48px;height:56px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font:500 .72rem var(--mono)}
+.doc h3{font-size:1.1rem;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.doc p{color:var(--muted);font-size:.93rem;margin-top:.15rem}
+.doc .cat,.doc .meta{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.doc .pill{min-height:44px}
+.doc-note{display:none;grid-column:1/-1;color:var(--muted);font-size:.9rem;padding-left:.25rem}
+.doc-note.show{display:block}
+.empty{padding:2rem 1.25rem;color:var(--muted);text-align:center;background:var(--card);border-radius:var(--r-lg)}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search .i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;min-height:50px;padding:.7rem 1rem .7rem 2.8rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:400 1rem var(--display)}
+.search input:focus-visible{outline:none;border-color:var(--ink)}
+@media (max-width:820px){
+  .doc{grid-template-columns:auto minmax(0,1fr)}
+  .doc .cat,.doc .meta{grid-column:2}
+  .doc .pill{grid-column:2;justify-self:start}
+}
+
+/* instructores (carrusel) */
+.crew{grid-auto-columns:minmax(260px,calc((100% - 2rem) / 3))}
+@media (max-width:900px){.crew{grid-auto-columns:minmax(250px,76%)}}
+.badge{background:var(--ink-2);border-radius:var(--r-lg);padding:1.4rem;display:grid;gap:.75rem;align-content:start;color:var(--on-dark)}
+.badge .row1{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.75rem}
+.badge .face{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;font-weight:600;letter-spacing:-.02em;background:var(--ink-3);color:var(--on-dark)}
+.badge .row1 .stamp{color:var(--muted-d)}
+.badge .role{color:var(--muted-d);font-weight:500;font-size:.9rem}
+.badge h3{font-size:1.6rem;font-weight:600;letter-spacing:-.025em;line-height:1.05}
+.badge p{color:var(--muted-d);font-size:.96rem}
+.badge dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;border-top:1px solid var(--ink-3);padding-top:.75rem}
+.badge dt{font-family:var(--mono);font-size:.72rem;color:var(--muted-d)}
+.badge dd{margin:.1rem 0 0;font-weight:500}
+
+/* ---------- pie ---------- */
+footer{margin-block:clamp(.75rem,1.5vw,1.25rem) clamp(.75rem,1.5vw,1.25rem)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem}
+.foot h2{font-size:1rem;font-weight:600;margin-bottom:.7rem;color:var(--muted-d)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.foot li,.foot p{color:#C9CED6}
+.foot a{color:var(--on-dark)}
+.foot .brand-name small{color:var(--muted-d)}
+.foot .brand-mark{background:#000}
+.foot-big{font-size:clamp(2.4rem,7vw,5.5rem);font-weight:600;letter-spacing:-.035em;line-height:.9;margin-bottom:clamp(2rem,5vw,3.5rem)}
+.foot-big span{color:var(--acento)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--ink-3);color:var(--muted-d);font-size:.88rem}
+.credit{color:var(--on-dark);font-weight:600}
+@media (max-width:860px){.foot{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot{grid-template-columns:1fr}}
+
+/* WhatsApp flotante */
+.float-wa{position:fixed;right:calc(16px + env(safe-area-inset-right, 0px));bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:var(--ink);box-shadow:0 12px 28px -12px rgba(14,15,17,.55);transition:transform .3s var(--ease)}
+.float-wa:hover{transform:scale(1.06)}
+.float-wa[hidden]{display:none!important}
+.float-wa .i{width:1.6rem;height:1.6rem}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .track{scroll-behavior:auto}
+}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.8A8 8 0 1 1 8.5 19l-4.5.5z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3.5 16.5v-3.2l1.9-4.6A2 2 0 0 1 7.2 7.5h9.6a2 2 0 0 1 1.8 1.2l1.9 4.6v3.2"/><path d="M3.5 13.5h17"/><circle cx="7.5" cy="16.8" r="1.9"/><circle cx="16.5" cy="16.8" r="1.9"/></symbol>
+  <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3"/><circle cx="18.5" cy="16" r="3"/><path d="M5.5 16l3.6-5.5h4.6L18.5 16"/><path d="M14.5 6.5h2l1.3 4"/><path d="M8 10.5h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-cone" viewBox="0 0 24 24"><path d="M9.5 4h5l4 15h-13z"/><path d="M8.2 10h7.6M7 15h10M3.5 19.5h17"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 20.5V4"/><path d="M5.5 4.5h12l-2.5 4 2.5 4h-12"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.6 10.5l6.3 1M14.1 11.5l6.3-1M12 14.2V20.5"/></symbol>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="demo-bar note" role="note"><span><b>Demo E2N27</b> · Datos de ejemplo</span><span class="long">Precios, nombres, fechas y contactos son de ejemplo</span></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Luz Verde, escuela de manejo. Ir al inicio">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">Luz Verde<small>Escuela de manejo</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a href="#planes" data-nav="planes">Planes y consultas</a>
+      <a href="#metodo" data-nav="metodo">Método e instructores</a>
+    </nav>
+    <a class="pill pill-dark" data-wa href="#" target="_blank" rel="noopener"><span class="t">WhatsApp</span><span class="arr"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="sr"> (se abre en otra pestaña)</span></a>
+    <button class="round menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr">Menú</span></button>
+  </div>
+</header>
+
+<div id="contenido">
+
+<!-- =================== INICIO =================== -->
+<main class="page" data-page="inicio">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="h1-inicio">
+      <div class="hero-img"><img src="img/hero-volante.webp" alt="" width="1024" height="683" fetchpriority="high"></div>
+      <div class="hero-in">
+        <div class="hero-copy">
+          <h1 id="h1-inicio">Llegá al examen<br><span class="sr">listo</span><span class="rot" aria-hidden="true" id="rot"><span class="is-on">listo.</span><span>seguro.</span><span>tranquilo.</span><span>confiado.</span></span></h1>
+          <p class="hero-sub">Clases de auto y moto con práctica en recorridos como los del examen. Paso a paso, hasta que manejes solo.</p>
+          <div class="hero-cta">
+            <a class="pill pill-go" data-wa-msg="Hola, quiero reservar una clase de evaluación." href="#" target="_blank" rel="noopener">Reservá tu clase de evaluación<span class="arr"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="sr"> (se abre WhatsApp en otra pestaña)</span></a>
+            <a class="pill pill-ghost" href="#planes">Ver planes</a>
+          </div>
+        </div>
+        <div class="float">
+          <article class="fc fc-promo" id="fc-promo" aria-label="Promo destacada"></article>
+          <article class="fc fc-glass on-dark" aria-label="Paquetes de clases">
+            <div class="fc-row"><span class="mono" style="color:var(--muted-d)">Paquetes · <span id="mini-count"></span></span>
+              <div class="mini-nav"><button class="round" id="mini-prev" aria-label="Paquete anterior"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button class="round" id="mini-next" aria-label="Paquete siguiente"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            </div>
+            <div class="mini mini-body" id="mini" aria-live="polite"></div>
+          </article>
+          <a class="fc fc-go" data-wa href="#" target="_blank" rel="noopener">
+            <div class="fc-row" style="justify-content:flex-end"><span class="arr"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+            <div><h3>Consultá por WhatsApp</h3><p>Te pasamos los horarios disponibles. Respondemos en horario de atención.</p></div>
+            <span class="sr"> (se abre en otra pestaña)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec intro" aria-labelledby="h-intro">
+      <div class="intro-copy">
+        <h2 class="h2" id="h-intro">Una escuela de barrio que te prepara para el día del examen.</h2>
+        <p class="lead">Instructores con paciencia, autos con doble comando y un plan armado según cómo manejás hoy. Si tenés miedo, arrancamos despacio.</p>
+        <a class="pill pill-dark" href="#metodo" style="justify-self:start">Conocé el método<span class="arr"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <div class="intro-side" data-carousel>
+        <div class="track photos" tabindex="0" aria-label="Fotos de las clases. Deslizá para ver más">
+          <figure class="ph"><span class="chip">Clase de evaluación</span><img src="img/examinador.jpg" alt="Una alumna maneja mientras el instructor completa la planilla de evaluación" width="1000" height="667" loading="lazy"><figcaption>Vemos tu punto de partida<small>Foto ilustrativa</small></figcaption></figure>
+          <figure class="ph"><span class="chip">Clases de moto</span><img src="img/moto-ruta.jpg" alt="Una moto roja detenida frente a un cruce peatonal con semáforos" width="960" height="540" loading="lazy"><figcaption>Equilibrio, frenado y calle<small>Foto ilustrativa</small></figcaption></figure>
+          <figure class="ph"><span class="chip">Clases de auto</span><img src="img/volante.webp" alt="Manos de un conductor sobre el volante" width="1024" height="682" loading="lazy"><figcaption>Control del vehículo sin apuro<small>Foto ilustrativa</small></figcaption></figure>
+        </div>
+        <div class="arrows"><button class="round" data-prev aria-label="Foto anterior"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button class="round solid" data-next aria-label="Foto siguiente"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </div>
+    </section>
+
+    <section class="panel-dark on-dark" aria-labelledby="h-bento">
+      <div class="sec-top"><div><h2 class="h2" id="h-bento">Todo para rendir tranquilo</h2></div><span class="stamp" style="color:var(--muted-d)">Ejemplo</span></div>
+      <div class="bento">
+        <div class="bx"><svg class="i" aria-hidden="true"><use href="#i-wheel"/></svg><div><h3>Autos con doble comando</h3><p>El instructor puede frenar en todo momento.</p></div></div>
+        <figure class="bx bx-photo" style="margin:0"><img src="img/conductor-joven.jpg" alt="Un conductor joven con las dos manos sobre el volante" width="960" height="640" loading="lazy"><div class="cap"><strong>Manejás desde la primera clase</strong><span class="note" style="color:#C9CED6">Foto ilustrativa</span></div></figure>
+        <div class="bx"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><div><h3>Mañana, tarde y sábados</h3><p>Reprogramás avisando con tiempo.</p></div></div>
+        <div class="bx bx-num"><span class="n">2</span><h3>vehículos para aprender: auto y moto</h3></div>
+        <div class="bx"><svg class="i" aria-hidden="true"><use href="#i-cone"/></svg><div><h3>Maniobras de examen</h3><p>Estacionar, giro en U y arranque en pendiente.</p></div></div>
+        <div class="bx bx-wide bx-acc"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><div><h3>Simulacro final antes de rendir</h3><p>Un recorrido como el del examen, con devolución punto por punto.</p></div></div>
+        <div class="bx bx-num bx-wide"><span class="n">60′</span><h3>por clase, con un plan según tu nivel</h3></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-paq">
+      <div data-carousel>
+        <div class="sec-top">
+          <div><h2 class="h2" id="h-paq">Elegí tu ticket</h2><p class="lead">Paquetes de clases de auto y moto. Deslizá para ver todos.</p></div>
+          <div class="tools">
+            <div class="seg" role="tablist" aria-label="Filtrar paquetes por vehículo" id="home-filter">
+              <button role="tab" aria-selected="true" data-f="todos">Todos</button>
+              <button role="tab" aria-selected="false" data-f="auto"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg>Auto</button>
+              <button role="tab" aria-selected="false" data-f="moto"><svg class="i" aria-hidden="true"><use href="#i-moto"/></svg>Moto</button>
+            </div>
+            <div class="arrows"><button class="round" data-prev aria-label="Paquete anterior"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button class="round solid" data-next aria-label="Paquete siguiente"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </div>
+        </div>
+        <div class="track tickets" id="home-tickets" tabindex="0" aria-label="Paquetes de clases. Deslizá para ver más"></div>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0" aria-labelledby="h-how">
+      <div class="sec-top"><div><h2 class="h2" id="h-how">Cinco paradas hasta el registro</h2><p class="lead">Avanzás a la siguiente cuando el instructor ve que estás listo.</p></div></div>
+      <ol class="steps">
+        <li class="step now"><div class="no"><b>01</b><span class="here">Estás acá</span></div><h3>Consultás</h3><p>Nos escribís por WhatsApp y elegís auto o moto.</p></li>
+        <li class="step"><div class="no"><b>02</b></div><h3>Clase de evaluación</h3><p>Vemos tu punto de partida y armamos el plan.</p></li>
+        <li class="step"><div class="no"><b>03</b></div><h3>Clases prácticas</h3><p>Control del vehículo, calle y maniobras.</p></li>
+        <li class="step"><div class="no"><b>04</b></div><h3>Simulacro</h3><p>Un recorrido como el del examen, con devolución.</p></li>
+        <li class="step end"><div class="no"><b>05</b></div><h3>Rendís</h3><p>Llegás con lo practicado y sabiendo qué esperar.</p></li>
+      </ol>
+    </section>
+
+    <section class="panel-dark on-dark" aria-labelledby="h-promos">
+      <div class="sec-top"><div><h2 class="h2" id="h-promos">Promos vigentes</h2><p class="lead">Ordenadas por vencimiento. Cuando una promo vence, desaparece sola del sitio.</p></div><span class="stamp" style="color:var(--muted-d)">Ejemplo</span></div>
+      <ul class="promos" data-promos="home"></ul>
+      <div class="promo-foot"><span data-expired-note></span><a href="#planes">Ver todas las promos</a></div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-rec">
+      <div class="sec-top"><div><h2 class="h2" id="h-rec">Nuestro recorrido</h2><p class="lead">La escuela carga sus hitos desde el panel. Estos son de ejemplo.</p></div><span class="stamp">Ejemplo</span></div>
+      <ol class="miles">
+        <li class="mile"><h3>Abrimos con un auto</h3><span class="yr">[Año]</span><p>Primeras clases en el barrio, con un solo instructor.</p></li>
+        <li class="mile"><h3>Sumamos la moto</h3><span class="yr">[Año]</span><p>Clases de moto con casco y equipo de la escuela.</p></li>
+        <li class="mile"><h3>Espacio de práctica</h3><span class="yr">[Año]</span><p>Un lugar para practicar maniobras antes de salir a la calle.</p></li>
+      </ol>
+    </section>
+
+    <section class="closing final-stub" aria-labelledby="h-final">
+      <img src="img/clase-lluvia.jpg" alt="" width="960" height="540" loading="lazy" style="object-position:50% 40%">
+      <div class="closing-in">
+        <div><h2 id="h-final">¿Arrancamos?</h2><p>Contanos si vas por auto o moto y te pasamos los horarios disponibles.</p></div>
+        <div class="cbox on-dark"><span class="note">Primera parada: clase de evaluación, 60 min</span><a class="pill pill-go" data-wa href="#" target="_blank" rel="noopener">Consultar por WhatsApp<span class="arr"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="sr"> (se abre en otra pestaña)</span></a></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- =================== PLANES =================== -->
+<main class="page" data-page="planes" hidden>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Planes y consultas</h1>
+      <p class="lead">Elegí el paquete según cuánto manejás hoy. Si no sabés cuál te conviene, consultanos y lo vemos en la clase de evaluación.</p>
+    </header>
+
+    <section class="panel-dark on-dark" aria-labelledby="h-promos2">
+      <div class="sec-top"><div><h2 class="h2" id="h-promos2">Promos</h2><p class="lead">Las vencidas se ocultan solas y las programadas aparecen cuando empiezan.</p></div><span class="stamp" style="color:var(--muted-d)">Ejemplo</span></div>
+      <ul class="promos" data-promos="all"></ul>
+      <div class="promo-foot"><span data-expired-note></span></div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-paq2">
+      <div class="sec-top">
+        <div><h2 class="h2" id="h-paq2">Paquetes de clases</h2><p class="lead">Cada clase dura 60 minutos. Los precios los define cada escuela; en la demo figuran como "a consultar".</p></div>
+        <div class="tools">
+          <div class="seg" role="tablist" aria-label="Filtrar paquetes por vehículo" id="plan-filter">
+            <button role="tab" aria-selected="true" data-f="todos">Todos</button>
+            <button role="tab" aria-selected="false" data-f="auto"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg>Auto</button>
+            <button role="tab" aria-selected="false" data-f="moto"><svg class="i" aria-hidden="true"><use href="#i-moto"/></svg>Moto</button>
+          </div>
+          <span class="mono" id="count" aria-live="polite" style="color:var(--muted)"></span>
+        </div>
+      </div>
+      <ul class="passes" id="passes"></ul>
+    </section>
+
+    <section class="sec" style="padding-top:0" aria-labelledby="h-cons" id="consulta">
+      <div class="sec-top"><div><h2 class="h2" id="h-cons">Hacé tu consulta</h2><p class="lead">Te respondemos con horarios disponibles. Solo pedimos lo necesario para contactarte.</p></div></div>
+      <div class="consult">
+        <form class="form" id="form" novalidate>
+          <div class="f-row">
+            <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="given-name" placeholder="Cómo te llamás"><span class="err" id="e-nombre">Escribí tu nombre para saber a quién respondemos.</span></div>
+            <div class="field"><label for="f-tel">Teléfono o WhatsApp</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="11 2345 6789"><span class="err" id="e-tel">Escribí un teléfono de al menos 8 números.</span></div>
+          </div>
+          <div class="f-row">
+            <div class="field"><label for="f-veh">Vehículo</label><select id="f-veh" name="veh"><option value="auto">Auto</option><option value="moto">Moto</option></select></div>
+            <div class="field"><label for="f-paq">Paquete de interés</label><select id="f-paq" name="paq"></select></div>
+          </div>
+          <div class="field"><label for="f-msg">Mensaje <span class="hint">(opcional)</span></label><textarea id="f-msg" name="msg" placeholder="Por ejemplo: nunca manejé y puedo los sábados a la mañana"></textarea></div>
+          <label class="check" id="c-priv"><input type="checkbox" id="f-priv" name="priv"><span>Acepto que usen mis datos solo para responder esta consulta, según la <a href="#planes">política de privacidad</a>. <span class="err" id="e-priv">Necesitamos tu aceptación para responderte.</span></span></label>
+          <button class="pill pill-dark" type="submit">Enviar consulta<span class="arr"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <div class="form-ok" id="form-ok" role="status"><strong>Consulta lista.</strong><span>En la demo no se envía nada. En el sitio real, la consulta le llega a la escuela por mail.</span></div>
+        </form>
+        <aside class="panel-dark on-dark side-wa" aria-labelledby="h-wa">
+          <div style="display:grid;gap:.9rem"><h3 id="h-wa">¿Más rápido? WhatsApp</h3><p class="lead">Te abrimos el chat con un mensaje listo. Lo editás antes de enviarlo.</p></div>
+          <a class="pill pill-go" data-wa href="#" target="_blank" rel="noopener" style="justify-content:space-between">Abrir WhatsApp<span class="arr"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="sr"> (se abre en otra pestaña)</span></a>
+          <dl>
+            <div><dt>Horario de atención</dt><dd>Lun a vie 9 a 19 h · Sáb 9 a 13 h</dd></div>
+            <div><dt>Dirección</dt><dd>[Completar dirección]</dd></div>
+            <div><dt>Teléfono</dt><dd>[Completar teléfono]</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0" aria-labelledby="h-faq">
+      <div class="sec-top"><div><h2 class="h2" id="h-faq">Preguntas frecuentes</h2></div></div>
+      <div class="faq">
+        <details><summary>Nunca manejé. ¿Puedo empezar igual?<span class="round"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Sí. La primera clase es de evaluación y arranca en un lugar tranquilo. El plan se arma según cómo te sientas al volante.</p></details>
+        <details><summary>¿Qué documentación necesito para el examen?<span class="round"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Depende del municipio donde rendís. [Completar: la escuela carga los requisitos de su zona y el enlace oficial del trámite.]</p></details>
+        <details><summary>¿Puedo elegir los horarios?<span class="round"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Sí, dentro de los turnos disponibles de mañana, tarde y sábados. Si necesitás cambiar una clase, avisá con anticipación.</p></details>
+        <details><summary>¿Me acompañan el día del examen?<span class="round"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Algunos paquetes incluyen una clase de repaso antes del examen. Consultá cuáles en el detalle de cada ticket.</p></details>
+        <details><summary>¿Cómo se paga?<span class="round"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>[Completar: medios de pago que acepta la escuela.] Nunca pedimos datos de tarjeta por la web.</p></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- =================== MÉTODO =================== -->
+<main class="page" data-page="metodo" hidden>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Método, documentos e instructores</h1>
+      <p class="lead">El camino de la primera clase al examen, el material para estudiar en casa y las personas que te van a acompañar.</p>
+    </header>
+
+    <section class="sec" style="padding-top:0" aria-labelledby="h-met">
+      <div class="sec-top"><div><h2 class="h2" id="h-met">El método, paso a paso</h2><p class="lead">Cada etapa tiene un objetivo. Pasás a la siguiente cuando el instructor ve que estás listo.</p></div></div>
+      <div class="method">
+        <ol class="legs">
+          <li class="leg"><span class="n">01</span><div><h3>Evaluación</h3><p>Conocemos tu experiencia y tus miedos. Definimos cuántas clases te convienen.</p></div></li>
+          <li class="leg"><span class="n">02</span><div><h3>Control del vehículo</h3><p>Posición, espejos, embrague, freno y arranque. Sin apuro y en calles tranquilas.</p></div></li>
+          <li class="leg"><span class="n">03</span><div><h3>Calle y tránsito</h3><p>Prioridades, señales, rotondas y avenidas, con el instructor al lado.</p></div></li>
+          <li class="leg"><span class="n">04</span><div><h3>Maniobras de examen</h3><p>Estacionar, giro en U, arranque en pendiente y marcha atrás.</p></div></li>
+          <li class="leg"><span class="n">05</span><div><h3>Simulacro y examen</h3><p>Un recorrido completo como el del examen, con devolución punto por punto.</p></div></li>
+        </ol>
+        <div class="method-media">
+          <figure class="ph"><span class="chip">Clases de auto</span><img src="img/volante.webp" alt="Manos de un conductor sobre el volante" width="1024" height="682" loading="lazy"><figcaption>Control del vehículo<small>Foto ilustrativa</small></figcaption></figure>
+          <figure class="ph"><span class="chip">Clases de moto</span><img src="img/moto-ruta.jpg" alt="Una moto roja detenida frente a un cruce peatonal con semáforos" width="960" height="540" loading="lazy"><figcaption>Equilibrio y calle<small>Foto ilustrativa</small></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0" aria-labelledby="h-docs">
+      <div class="sec-top"><div><h2 class="h2" id="h-docs">Documentos para estudiar</h2><p class="lead">Material de información vial para leer en casa. La escuela los sube desde su panel.</p></div></div>
+      <div class="tools" style="margin-bottom:1.1rem">
+        <label class="search"><span class="sr">Buscar documentos</span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="doc-q" type="search" placeholder="Buscar, por ejemplo: señales"></label>
+        <div class="seg" id="chips" aria-label="Filtrar por categoría" style="flex-wrap:wrap"></div>
+      </div>
+      <ul class="docs" id="docs" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel-dark on-dark" aria-labelledby="h-crew">
+      <div data-carousel>
+        <div class="sec-top">
+          <div><h2 class="h2" id="h-crew">Instructores</h2><p class="lead">Nombres y datos de ejemplo. Cada escuela carga a su equipo, con su consentimiento.</p></div>
+          <div class="arrows"><button class="round" data-prev aria-label="Instructor anterior"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button class="round" data-next aria-label="Instructor siguiente"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <div class="track crew" id="crew" tabindex="0" aria-label="Instructores. Deslizá para ver más"></div>
+      </div>
+    </section>
+
+    <section class="closing final-stub block" aria-labelledby="h-final2">
+      <img src="img/examinador.jpg" alt="" width="1000" height="667" loading="lazy">
+      <div class="closing-in">
+        <div><h2 id="h-final2">Arrancá por la evaluación.</h2><p>Coordinamos tu primera clase en el horario que te quede cómodo.</p></div>
+        <div class="cbox on-dark"><span class="note">Segunda parada: evaluación, 60 min</span><a class="pill pill-go" data-wa href="#" target="_blank" rel="noopener">Consultar por WhatsApp<span class="arr"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="sr"> (se abre en otra pestaña)</span></a></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+</div>
+
+<footer class="wrap">
+  <div class="panel-dark on-dark">
+    <p class="foot-big">Llegá al examen <span>listo.</span></p>
+    <div class="foot">
+      <div>
+        <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">Luz Verde<small>Escuela de manejo</small></span></a>
+        <p style="margin-top:1rem;max-width:34ch">Escuela ficticia creada para mostrar cómo se ve el sitio de una autoescuela.</p>
+      </div>
+      <div><h2>Páginas</h2><ul><li><a href="#inicio">Inicio</a></li><li><a href="#planes">Planes y consultas</a></li><li><a href="#metodo">Método e instructores</a></li></ul></div>
+      <div><h2>Contacto</h2><ul><li>WhatsApp: [Completar]</li><li>[Completar dirección]</li><li>Lun a vie 9 a 19 h</li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="#planes">Política de privacidad</a></li><li><a href="#planes">Términos y condiciones</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span class="credit">Sitio creado por Estudio E2N27</span>
+      <span>Fotos libres vía Openverse: dominio público (Flickr), CC0 de Vincent Versluis, Matheus Bertelli y JESHOOTS.com (StockSnap) y rawpixel.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp (se abre en otra pestaña)" hidden><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></a>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- datos de ejemplo (en WordPress salen del panel) ---------- */
+  var WA = "5491100000000"; // número de ejemplo
+  var TZ = "America/Argentina/Buenos_Aires";
+  var PAQ = [
+    {id:"A-01",veh:"auto",nombre:"Primeros pasos",clases:4,est:"verde",estTxt:"Cupos",bajada:"Para quien nunca manejó",incl:["Clase de evaluación","Control del vehículo","Calles tranquilas"]},
+    {id:"A-02",veh:"auto",nombre:"Examen listo",clases:10,est:"ambar",estTxt:"Pocos cupos",dest:"Recomendado para el examen",bajada:"El camino completo al examen",incl:["Maniobras de examen","Simulacro final","Clase de repaso pre-examen"]},
+    {id:"A-03",veh:"auto",nombre:"Completo",clases:16,est:"verde",estTxt:"Cupos",bajada:"Para ganar confianza sin apuro",incl:["Todo el método","Avenidas y rotondas","Dos simulacros"]},
+    {id:"A-04",veh:"auto",nombre:"Repaso",clases:3,est:"rojo",estTxt:"Completo",bajada:"Si ya manejás y querés afinar",incl:["Maniobras puntuales","Simulacro","Devolución escrita"]},
+    {id:"M-01",veh:"moto",nombre:"Moto desde cero",clases:4,est:"verde",estTxt:"Cupos",bajada:"Equilibrio, frenado y cambios",incl:["Casco y equipo de la escuela","Espacio de práctica","Circuito de conos"]},
+    {id:"M-02",veh:"moto",nombre:"Moto examen listo",clases:8,est:"ambar",estTxt:"Pocos cupos",dest:"Recomendado para el examen",bajada:"Práctica para el examen de moto",incl:["Circuito de examen","Calle con instructor","Simulacro final"]}
+  ];
+  function dayOffset(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d}
+  var PROMOS = [
+    {cod:"PR-01",tt:"Pack Examen listo + clase de repaso",sub:"Sumá una clase extra antes de rendir",veh:"Auto",desde:dayOffset(-10),hasta:dayOffset(3)},
+    {cod:"PR-02",tt:"Clase de prueba en moto",sub:"Probá antes de elegir paquete",veh:"Moto",desde:dayOffset(-4),hasta:dayOffset(14)},
+    {cod:"PR-03",tt:"Inscripción de verano",sub:"Para quien arranca en enero",veh:"Auto y moto",desde:dayOffset(-2),hasta:dayOffset(26)},
+    {cod:"PR-04",tt:"Vuelta a manejar",sub:"Para quien hace años que no maneja",veh:"Auto",desde:dayOffset(6),hasta:dayOffset(40)},
+    {cod:"PR-05",tt:"Promo de primavera",sub:"Esta ya venció",veh:"Auto",desde:dayOffset(-60),hasta:dayOffset(-2)}
+  ];
+  var DOCS = [
+    {t:"Señales de tránsito: guía ilustrada",d:"Reglamentarias, preventivas e informativas.",c:"Señales",kb:1240},
+    {t:"Prioridad de paso en esquinas",d:"Quién pasa primero y por qué.",c:"Normativa",kb:420},
+    {t:"Cómo sacar el turno del examen",d:"[Completar según el municipio de la escuela].",c:"Trámite",kb:310},
+    {t:"Checklist del día del examen",d:"Qué llevar y cómo prepararte la noche anterior.",c:"Manejo seguro",kb:180},
+    {t:"Manejar con lluvia",d:"Distancias, luces y frenado.",c:"Manejo seguro",kb:560},
+    {t:"Casco y equipo para moto",d:"Cómo elegirlo y usarlo bien.",c:"Normativa",kb:690}
+  ];
+  var CREW = [
+    {id:"Instructora",n:"Carla Méndez",ini:"CM",veh:"Auto",p:"Especialista en alumnos que arrancan con miedo."},
+    {id:"Instructor",n:"Diego Ruiz",ini:"DR",veh:"Auto y moto",p:"Prepara las maniobras del examen con simulacros."},
+    {id:"Instructora",n:"Sofía Lagos",ini:"SL",veh:"Moto",p:"Enseña moto desde el equilibrio hasta la calle."},
+    {id:"Instructor",n:"[Nombre]",ini:"+",veh:"[Completar]",p:"Cada escuela suma a su equipo desde el panel."}
+  ];
+
+  /* ---------- utilidades ---------- */
+  function $(s,c){return (c||document).querySelector(s)}
+  function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
+  function icon(id){return '<svg class="i" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+  function waUrl(msg){return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg)}
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fmtDay = new Intl.DateTimeFormat("es-AR",{day:"2-digit",month:"2-digit",timeZone:TZ});
+  function lamp(s){return '<span class="lamp" data-s="'+s+'" aria-hidden="true"><i></i><i></i><i></i></span>'}
+  function vehName(v){return v==="moto"?"Moto":"Auto"}
+  function paqMsg(p){return "Hola, quiero consultar por el paquete "+p.nombre+" ("+vehName(p.veh)+", "+p.clases+" clases)."}
+
+  /* ---------- palabras que rotan ---------- */
+  var rot=$("#rot");
+  if(rot && !reduce){
+    var words=$$("span",rot), w=0;
+    setInterval(function(){
+      if(document.hidden) return;
+      var cur=words[w]; w=(w+1)%words.length; var nxt=words[w];
+      cur.classList.remove("is-on"); cur.classList.add("is-out");
+      nxt.classList.remove("is-out"); nxt.classList.add("is-on");
+      setTimeout(function(){cur.classList.remove("is-out")},720);
+    },2300);
+  }
+
+  /* ---------- ticket ---------- */
+  function ticketHTML(p,notch){
+    return '<article class="tk" '+(p.dest?'data-dest="true"':'')+' style="--notch:'+(notch||"var(--bg)")+'" aria-label="Ticket del paquete '+esc(p.nombre)+'">'+
+      (p.dest?'<span class="tk-badge">'+esc(p.dest)+'</span>':'')+
+      '<div class="tk-sec"><div class="tk-head"><span class="tk-code">'+p.id+'</span><span class="state" data-s="'+p.est+'">'+lamp(p.est)+esc(p.estTxt)+'</span></div>'+
+      '<h3 class="tk-name">'+esc(p.nombre)+'</h3><p class="tk-sub">'+esc(p.bajada)+'</p>'+
+      '<div class="tk-route"><span>Cero</span><span class="way">'+icon(p.veh==="moto"?"i-moto":"i-car")+'</span><span>Registro</span></div></div>'+
+      '<div class="perf"></div>'+
+      '<div class="tk-sec tk-grow"><dl class="tk-data"><div><dt>Clases</dt><dd>'+p.clases+'</dd></div><div><dt>Duración</dt><dd>60 min</dd></div><div><dt>Vehículo</dt><dd>'+vehName(p.veh)+'</dd></div></dl>'+
+      '<ul class="tk-incl">'+p.incl.map(function(x){return '<li>'+icon("i-check")+'<span>'+esc(x)+'</span></li>'}).join("")+'</ul></div>'+
+      '<div class="perf"></div>'+
+      '<div class="tk-sec tk-foot"><div class="tk-price"><small>Precio</small><b>A consultar</b></div>'+
+      '<a class="pill pill-go" href="'+waUrl(paqMsg(p))+'" target="_blank" rel="noopener">Consultar<span class="arr">'+icon("i-arrow")+'</span><span class="sr"> por '+esc(p.nombre)+' (se abre WhatsApp en otra pestaña)</span></a></div>'+
+      '<span class="stamp tk-stamp" aria-hidden="true">Ejemplo</span></article>';
+  }
+
+  /* ---------- mini-carrusel del hero ---------- */
+  var mi=PAQ.indexOf(PAQ.filter(function(p){return p.dest})[0]), miniEl=$("#mini");
+  function renderMini(){
+    var p=PAQ[mi];
+    miniEl.innerHTML='<span class="code">'+p.id+' · '+vehName(p.veh)+'</span><h3>'+esc(p.nombre)+'</h3>'+
+      '<span class="data">'+p.clases+' clases · 60 min · <span class="state" data-s="'+p.est+'">'+lamp(p.est)+esc(p.estTxt)+'</span></span>'+
+      '<a href="'+waUrl(paqMsg(p))+'" target="_blank" rel="noopener" style="color:var(--acento);font-weight:600;margin-top:.35rem">Consultar este paquete<span class="sr"> (se abre WhatsApp en otra pestaña)</span></a>';
+    $("#mini-count").textContent=(mi+1)+" de "+PAQ.length;
+  }
+  function stepMini(d){
+    mi=(mi+d+PAQ.length)%PAQ.length;
+    if(reduce){renderMini();return}
+    miniEl.classList.add("swap");
+    setTimeout(function(){renderMini();miniEl.classList.remove("swap")},220);
+  }
+  $("#mini-prev").addEventListener("click",function(){stepMini(-1)});
+  $("#mini-next").addEventListener("click",function(){stepMini(1)});
+
+  /* ---------- promos con vencimiento ---------- */
+  function promoState(p){
+    var now=new Date();
+    if(p.desde>now) return {s:"off",txt:"Desde "+fmtDay.format(p.desde),prog:true};
+    if(p.hasta<now) return {hide:true};
+    var days=Math.ceil((p.hasta-now)/864e5);
+    if(days<=5) return {s:"ambar",txt:days<=1?"Vence mañana":"Vence en "+days+" días"};
+    return {s:"verde",txt:"Vigente"};
+  }
+  function renderPromos(){
+    var visible=PROMOS.map(function(p){return {p:p,st:promoState(p)}}).filter(function(x){return !x.st.hide});
+    var expired=PROMOS.length-visible.length;
+    visible.sort(function(a,b){return (a.st.prog?1:0)-(b.st.prog?1:0)||a.p.hasta-b.p.hasta});
+    $$("[data-promos]").forEach(function(ul){
+      var list=ul.dataset.promos==="home"?visible.filter(function(x){return !x.st.prog}).slice(0,3):visible;
+      ul.innerHTML=list.map(function(x){
+        return '<li class="promo"><span class="cod">'+x.p.cod+'</span><span class="tt">'+esc(x.p.tt)+'<small>'+esc(x.p.sub)+'</small></span>'+
+        '<span class="veh">'+esc(x.p.veh)+'</span><span class="vig">Hasta '+fmtDay.format(x.p.hasta)+'</span>'+
+        '<span class="state" data-s="'+x.st.s+'">'+lamp(x.st.s)+esc(x.st.txt)+'</span></li>';
+      }).join("");
+    });
+    $$("[data-expired-note]").forEach(function(n){n.textContent=expired?(expired===1?"1 promo vencida se ocultó sola.":expired+" promos vencidas se ocultaron solas."):"Sin promos vencidas."});
+    var top=visible.filter(function(x){return !x.st.prog})[0], fc=$("#fc-promo");
+    fc.innerHTML=top?'<div class="fc-row"><span class="mono" style="color:var(--muted)">Promo '+top.p.cod+'</span><span class="state" data-s="'+top.st.s+'">'+lamp(top.st.s)+esc(top.st.txt)+'</span></div>'+
+      '<div><h3>'+esc(top.p.tt)+'</h3><p>'+esc(top.p.sub)+' · <a href="#planes">ver promos</a></p></div>':'<div><h3>Sin promos por ahora</h3><p><a href="#planes">Ver planes</a></p></div>';
+  }
+
+  /* ---------- FLIP para filtrar sin saltos ---------- */
+  function flip(container, mutate){
+    var before={};
+    $$(":scope > *",container).forEach(function(el){if(el.dataset.id)before[el.dataset.id]=el.getBoundingClientRect()});
+    mutate();
+    if(reduce) return;
+    $$(":scope > *",container).forEach(function(el,i){
+      var b=before[el.dataset.id], a=el.getBoundingClientRect();
+      if(b){var dx=b.left-a.left,dy=b.top-a.top;if(dx||dy)el.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:520,easing:"cubic-bezier(.16,1,.3,1)"})}
+      else el.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:450,delay:i*50,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"});
+    });
+  }
+
+  /* ---------- tickets en inicio (carrusel) y en planes (grilla) ---------- */
+  function bindFilter(groupSel, render){
+    $$(groupSel+" button").forEach(function(b){
+      b.addEventListener("click",function(){
+        $$(groupSel+" button").forEach(function(x){x.setAttribute("aria-selected",String(x===b))});
+        render(b.dataset.f);
+      });
+    });
+  }
+  var homeT=$("#home-tickets");
+  function renderHome(f){
+    var list=PAQ.filter(function(p){return f==="todos"||p.veh===f});
+    flip(homeT,function(){homeT.innerHTML=list.map(function(p){return '<div data-id="'+p.id+'">'+ticketHTML(p)+'</div>'}).join("")});
+    homeT.scrollTo({left:0,behavior:reduce?"auto":"smooth"});
+    updateArrows(homeT.closest("[data-carousel]"));
+  }
+  bindFilter("#home-filter",renderHome);
+  var passesEl=$("#passes");
+  function renderPasses(f){
+    var list=PAQ.filter(function(p){return f==="todos"||p.veh===f});
+    flip(passesEl,function(){passesEl.innerHTML=list.map(function(p){return '<li data-id="'+p.id+'">'+ticketHTML(p)+'</li>'}).join("")});
+    $("#count").textContent=list.length+(list.length===1?" paquete":" paquetes");
+  }
+  bindFilter("#plan-filter",renderPasses);
+
+  /* ---------- carruseles: deslizables con el dedo y con flechas ---------- */
+  function updateArrows(c){
+    if(!c) return; var t=$(".track",c), pr=$("[data-prev]",c), nx=$("[data-next]",c);
+    if(!pr||!nx) return;
+    pr.disabled=t.scrollLeft<=4; nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
+  }
+  $$("[data-carousel]").forEach(function(c){
+    var t=$(".track",c);
+    function step(d){var item=t.firstElementChild;var w=item?item.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||16):t.clientWidth*.8;t.scrollBy({left:d*w,behavior:reduce?"auto":"smooth"})}
+    var pr=$("[data-prev]",c), nx=$("[data-next]",c);
+    if(pr) pr.addEventListener("click",function(){step(-1)});
+    if(nx) nx.addEventListener("click",function(){step(1)});
+    t.addEventListener("scroll",function(){updateArrows(c)},{passive:true});
+    t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+    window.addEventListener("resize",function(){updateArrows(c)});
+  });
+
+  /* ---------- formulario ---------- */
+  var fVeh=$("#f-veh"), fPaq=$("#f-paq");
+  function fillPaq(){fPaq.innerHTML='<option value="">Todavía no sé</option>'+PAQ.filter(function(p){return p.veh===fVeh.value}).map(function(p){return '<option>'+esc(p.nombre)+'</option>'}).join("")}
+  fVeh.addEventListener("change",fillPaq);
+  function setErr(field,on,errId,input){
+    if(on){field.setAttribute("data-err","");input.setAttribute("aria-invalid","true");input.setAttribute("aria-describedby",errId)}
+    else{field.removeAttribute("data-err");input.removeAttribute("aria-invalid");input.removeAttribute("aria-describedby")}
+  }
+  $("#form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var n=$("#f-nombre"),t=$("#f-tel"),pv=$("#f-priv");
+    var eN=!n.value.trim(), eT=t.value.replace(/\D/g,"").length<8, eP=!pv.checked;
+    setErr(n.closest(".field"),eN,"e-nombre",n); setErr(t.closest(".field"),eT,"e-tel",t); setErr($("#c-priv"),eP,"e-priv",pv);
+    var first=eN?n:eT?t:eP?pv:null;
+    $("#form-ok").classList.toggle("show",!first);
+    if(first) first.focus();
+  });
+
+  /* ---------- documentos ---------- */
+  var cats=["Todos"].concat(DOCS.map(function(d){return d.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+  var cat="Todos", q="";
+  $("#chips").innerHTML=cats.map(function(c){return '<button aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+  function kb(k){return k>=1024?(k/1024).toFixed(1).replace(".",",")+" MB":k+" KB"}
+  function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+  function renderDocs(){
+    var list=DOCS.filter(function(d){return (cat==="Todos"||d.c===cat)&&(!q||norm(d.t+" "+d.d+" "+d.c).indexOf(norm(q))>-1)});
+    $("#docs").innerHTML=list.length?list.map(function(d,i){
+      return '<li class="doc"><span class="ico" aria-hidden="true">PDF</span><div><h3>'+esc(d.t)+'</h3><p>'+esc(d.d)+'</p></div>'+
+      '<span class="cat">'+esc(d.c)+'</span><span class="meta">PDF · '+kb(d.kb)+'</span>'+
+      '<button class="pill pill-line" data-doc="'+i+'" aria-expanded="false" aria-controls="dn-'+i+'">Descargar</button>'+
+      '<span class="doc-note" id="dn-'+i+'">Demo: el archivo lo sube cada escuela desde su panel.</span></li>';
+    }).join(""):'<li class="empty">No hay documentos que coincidan con "'+esc(q)+'". Probá con otra palabra o elegí "Todos".</li>';
+  }
+  $("#chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cat=b.dataset.c;$$("#chips button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});renderDocs()});
+  $("#doc-q").addEventListener("input",function(e){q=e.target.value.trim();renderDocs()});
+  $("#docs").addEventListener("click",function(e){var b=e.target.closest("[data-doc]");if(!b)return;var n=$("#dn-"+b.dataset.doc),open=!n.classList.contains("show");n.classList.toggle("show",open);b.setAttribute("aria-expanded",String(open))});
+
+  /* ---------- instructores ---------- */
+  $("#crew").innerHTML=CREW.map(function(c){
+    return '<article class="badge"><div class="row1"><div class="face" aria-hidden="true">'+c.ini+'</div><span class="stamp">Ejemplo</span></div>'+
+    '<h3>'+esc(c.n)+'</h3><span class="role">'+esc(c.id)+'</span><p>'+esc(c.p)+'</p>'+
+    '<dl><div><dt>Especialidad</dt><dd>'+esc(c.veh)+'</dd></div><div><dt>Experiencia</dt><dd>[Completar]</dd></div></dl></article>';
+  }).join("");
+
+  /* ---------- WhatsApp ---------- */
+  $$("[data-wa]").forEach(function(a){a.href=waUrl("Hola, quiero hacer una consulta por las clases de manejo.")});
+  $$("[data-wa-msg]").forEach(function(a){a.href=waUrl(a.dataset.waMsg)});
+  var floatWa=$(".float-wa");
+  if("IntersectionObserver" in window){
+    var seen=new Set();
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});floatWa.hidden=seen.size>0});
+    $$(".hero, .final-stub, .side-wa, footer").forEach(function(el){io.observe(el)});
+  } else { floatWa.hidden=false; }
+
+  /* ---------- menú móvil ---------- */
+  var mb=$("#menu-btn"), nav=$("#nav");
+  mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",String(o))});
+
+  /* ---------- rutas por hash ---------- */
+  var TITLES={inicio:"Luz Verde Escuela de Manejo",planes:"Planes y consultas · Luz Verde",metodo:"Método e instructores · Luz Verde"};
+  function route(){
+    var h=(location.hash||"#inicio").slice(1);
+    var page=TITLES[h]?h:(h==="consulta"?"planes":"inicio");
+    $$(".page").forEach(function(p){p.hidden=p.dataset.page!==page});
+    $$("[data-nav]").forEach(function(a){if(a.dataset.nav===page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    document.title=TITLES[page];
+    nav.classList.remove("open"); mb.setAttribute("aria-expanded","false");
+    if(h==="consulta"){$("#consulta").scrollIntoView()}else{window.scrollTo(0,0)}
+    $$("[data-carousel]").forEach(updateArrows);
+  }
+  window.addEventListener("hashchange",route);
+
+  /* ---------- arranque ---------- */
+  renderMini(); renderPromos(); renderHome("todos"); renderPasses("todos"); fillPaq(); renderDocs(); route();
+})();
+</script>
+
+</body>
+</html>
